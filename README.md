@@ -1,2 +1,2 @@
 # go2_scripts
-imu bridge
+go2_scripts
