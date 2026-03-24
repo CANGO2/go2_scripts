@@ -59,6 +59,9 @@ class Go2ImuBridge(Node):
         )
         self._try_calc_offset()
         self.destroy_subscription(self.sub_pc)
+        self.get_logger().info(
+            f"callback_lidar.\n"
+        )
 
     def _cb_utlidar(self, msg: Imu) -> None:
         self._utlidar_stamp_ns = (
@@ -74,6 +77,7 @@ class Go2ImuBridge(Node):
     def _cb_lowstate(self, msg: LowState) -> None:
         self._latest_low = msg
 
+
     def _try_calc_offset(self) -> None:
         if self._lidar_stamp_ns is None or self._utlidar_stamp_ns is None:
             return
@@ -84,6 +88,9 @@ class Go2ImuBridge(Node):
             f"  lidar:   {self._lidar_stamp_ns / 1e9:.3f} sec\n"
             f"  offset:  {self._offset_ns / 1e9:.3f} sec "
             f"(약 {self._offset_ns // (3600*24*365*10**9)} 년)"
+        )
+        self.get_logger().info(
+            f"_try_calc_offset.\n"
         )
 
     def _publish(self, utlidar_ns: int, low: LowState) -> None:
